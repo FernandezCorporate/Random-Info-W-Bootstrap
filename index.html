@@ -45,6 +45,11 @@
         p{
             color: white;
         }
+
+        .header{
+            background-color: cornflowerblue;
+            font-size: 25px;
+        }
     </style>
 </head>
 
@@ -55,7 +60,7 @@
 
     <div class="container" id="buttons">
         <button class="col-sm-2 col-md-2 col-lg-2" id="button1" onclick="dispInfo()">Allen's Info</button>
-        <button class="col-sm-2 col-md-2 col-lg-2" id="button2" onclick="">Allen's Subject</button>
+        <button class="col-sm-2 col-md-2 col-lg-2" id="button2" onclick="showSubjects()">Allen's Subject</button>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
@@ -111,7 +116,83 @@
 
             titleDesc.innerText = "Allen's Information";
             mainDiv.innerHTML = information;
+        }
 
+        function showSubjects() {
+            let subjects = 
+            `
+                <div class="row header">
+                    <div class="col-lg-1 col-md-1 col-sm-1"><strong>CODE</strong></div>
+                    <div class="col-lg-5 col-md-5 col-sm-5"><strong>SUBJECT TITLE</strong></div>
+                    <div class="col-lg-3 col-md-3 col-sm-3"><strong>SCHEDULE</strong></div>
+                    <div class="col-lg-2 col-md-2 col-sm-2"><strong>INSTRUCTOR</strong></div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT 8/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Advanced Database Systems</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">W 1:30 PM - 3:30 PM</div>
+                        <div class="row">M 1:30 PM - 4:30 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Lopez, Menchie L.</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT 9/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Network Technologies 2</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">T 9:30 AM - 11:30 AM</div>
+                        <div class="row">TH 10:30 AM - 1:30 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Baguio, Kim C.</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT 10/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Information Assurance and Security 1</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">M 7:30 AM - 10:30 AM</div>
+                        <div class="row">T 2:00 AM - 4:00 AM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Pabilona, Tiffany O.</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT 11/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Web Systems and Technologies</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">T 7:30 AM - 9:30 AM</div>
+                        <div class="row">W 3:30 PM - 6:30 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Dosado, Roy Cyril D.</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT 12/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Multimedia Systems</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">T 4:30 PM - 7:30 PM</div>
+                        <div class="row">TH 5:30 PM - 7:30 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Buliag, Rene V.</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">GE-ET</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">Ethics</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">M 10:30 AM - 12:00 PM</div>
+                        <div class="row">W 10:30 AM - 12:00 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Puno, Restie Allan</div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-1 col-md-1 col-sm-1">IT E3/L</div>
+                    <div class="col-lg-5 col-md-5 col-sm-5">IT Elective 3</div>
+                    <div class="col-lg-3 col-md-3 col-sm-3">
+                        <div class="row">TH 8:30 AM - 10:30 AM</div>
+                        <div class="row">TH 1:30 PM - 4:30 PM</div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2">Dizon, Demy</div>
+                </div>
+            `
+            titleDesc.innerText = "Allen's Subjects";
+            mainDiv.innerHTML = subjects;
         }
     </script>
 </body>
