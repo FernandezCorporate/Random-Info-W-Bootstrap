@@ -14,23 +14,47 @@
 
         #main{
             border: 2px solid black;
+            padding: 10px;
+            border-radius: 10px;
         }
 
         div button{
             font-family: sans-serif;
             padding: 5px;
             border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .row{
+            margin-bottom: 5px;
+        }
+
+        .box{
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+
+        .title{
+            background-color: black;
+        }
+
+        .offset-1{
+            background-color: lightslategrey;
+        }
+
+        p{
+            color: white;
         }
     </style>
 </head>
 
 <body>
     <h2 class="container" id="desc">Random Information</h2>
-    <div class="container" id="main">
 
-    </div>
+    <div class="container" id="main"></div>
+
     <div class="container" id="buttons">
-        <button class="col-sm-2 col-md-2 col-lg-2" id="button1" onclick="">Allen's Info</button>
+        <button class="col-sm-2 col-md-2 col-lg-2" id="button1" onclick="dispInfo()">Allen's Info</button>
         <button class="col-sm-2 col-md-2 col-lg-2" id="button2" onclick="">Allen's Subject</button>
     </div>
 
@@ -38,10 +62,58 @@
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
     <script>
-        mainDiv = document.getElementById("main");
-        titleDesc = document.getElementById("desc");
+        let mainDiv = document.getElementById("main");
+        let titleDesc = document.getElementById("desc");
 
-        
+        const images = [
+            "Image1.jpg",
+            "Image2.jpg",
+            "Image3.jpg",
+            "Image4.jpg",
+            "Image5.jpg"
+        ]
+
+        function dispInfo(){
+            let randomIndex = [Math.floor(Math.random() * images.length)]
+            let randomImage = images[randomIndex];
+
+            let information = 
+            `
+                <div class="row justify-content-center">
+                    <img class="col-lg-3 col-md-3 col-sm-3" src=${randomImage}>
+                </div>
+
+                <div class="row justify-content-center" id="name">
+                    <div class="box col-lg-2 col-md-2 col-sm-2 title"><p><strong>Name:</strong></p></div>
+                    <div class="box col-lg-5 col-md-5 col-sm-5 offset-1"><p>Allen Glenn Flojemon Fernandez</p></div>
+                </div>
+
+                <div class="row justify-content-center" id="">
+                    <div class="box col-lg-2 col-md-2 col-sm-2 title"><p><strong>Age:</strong></p></div>
+                    <div class="box col-lg-5 col-md-5 col-sm-5 offset-1"><p>20</p></div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="box col-lg-2 col-md-2 col-sm-2 title"><p><strong>Birthday:</strong></p></div>
+                    <div class="box col-lg-5 col-md-5 col-sm-5 offset-1"><p>October 1, 2005</p></div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="box col-lg-2 col-md-2 col-sm-2 title"><p><strong>Program:</strong></p></div>
+                    <div class="box col-lg-5 col-md-5 col-sm-5 offset-1"><p>Bachelor of Science in Information Technology</p></div>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="box col-lg-2 col-md-2 col-sm-2 title"><p><strong>Hobbies:</strong></p></div>
+                    <div class="box col-lg-5 col-md-5 col-sm-5 offset-1"><p>Sports, Mobile Games</p></div>
+                </div>
+            `
+
+            titleDesc.innerText = "Allen's Information";
+            mainDiv.innerHTML = information;
+
+        }
     </script>
 </body>
 </html>
+
